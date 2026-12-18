@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-bg.png';
 import LiquidEtherBG from './LiquidEtherBG.jsx';
 ---
 
@@ -15,10 +17,14 @@ import LiquidEtherBG from './LiquidEtherBG.jsx';
   <div class="container mx-auto px-4 relative z-10">
     <div class="max-w-5xl mx-auto text-center">
       <div class="mb-8 flex justify-center animate-fade-in">
-        <img
-          src="/logo-bg.png"
+        <Image
+          src={logo}
           alt="DevHub"
-          class="h-32 md:h-40"
+          width={358}
+          format="webp"
+          loading="eager"
+          fetchpriority="high"
+          class="h-32 md:h-40 w-auto"
         />
       </div>
 

@@ -3,6 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import HyperspeedBG from '../components/HyperspeedBG.jsx';
+import { Image } from 'astro:assets';
+import posLogo from '../assets/brand/devhub-pos.png';
+import turnosLogo from '../assets/brand/devhub-turnos.png';
 
 const services = [
   {
@@ -66,7 +69,7 @@ const projects = [
 const productos = [
   {
     slug: 'pos',
-    logo: '/devhub-pos.png',
+    logo: posLogo,
     nombre: 'DevHub POS',
     tagline: 'Punto de venta',
     desc: 'Administrá ventas, stock e inventario desde cualquier dispositivo. Incluye tu página web con catálogo y botón de WhatsApp.',
@@ -101,7 +104,7 @@ const productos = [
   },
   {
     slug: 'turnos',
-    logo: '/devhub-turnos.png',
+    logo: turnosLogo,
     nombre: 'DevHub Turnos',
     tagline: 'Agenda online automática',
     desc: 'Tus clientes reservan turnos online 24/7 con confirmación automática por WhatsApp. Incluye tu página web con servicios y ubicación.',
@@ -212,7 +215,7 @@ const mockupRoles = [
             <div class="p-6">
               <div class="flex items-center gap-3 mb-4">
                 <div class={`w-40 h-12 bg-black/40 rounded-lg flex items-center justify-center border ${p.accentBorder} p-1.5`}>
-                  <img src={p.logo} alt={p.nombre} class="w-full h-full object-contain" />
+                  <Image src={p.logo} alt={p.nombre} width={240} format="webp" class="w-full h-full object-contain" />
                 </div>
                 <div>
                   <h3 class="text-lg font-bold text-white font-display">{p.nombre}</h3>
@@ -302,7 +305,7 @@ const mockupRoles = [
 <section class="relative overflow-hidden">
   <!-- Fondo Hyperspeed, ocupa toda la sección -->
   <div class="absolute inset-0 z-0 bg-dark">
-    <HyperspeedBG client:media="(min-width: 768px)" />
+    <HyperspeedBG client:visible={{ rootMargin: "200px" }} />
     <div class="md:hidden absolute inset-0 bg-dark"></div>
   </div>
 
